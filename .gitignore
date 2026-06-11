@@ -1,0 +1,12 @@
+# Swift Package Manager / build outputs
+.build/
+build/
+*.app
+
+# macOS
+.DS_Store
+
+# Xcode (念のため)
+*.xcodeproj
+xcuserdata/
+DerivedData/
