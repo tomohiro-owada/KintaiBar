@@ -19,7 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         Notifier.shared.requestAuth()
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        statusItem.button?.title = WorkState.unknown.statusTitle
+        statusItem.button?.title = WorkState.unknown.statusIcon
         statusItem.button?.target = self
         statusItem.button?.action = #selector(statusItemClicked)
         statusItem.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -116,8 +116,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     private func applyState(_ state: WorkState) {
         currentState = state
-        statusItem.button?.title = state.statusTitle
-        statusItem.button?.toolTip = currentPunches.summary.isEmpty ? "今日の打刻はまだありません" : currentPunches.summary
+        statusItem.button?.title = state.statusIcon
+        let detail = currentPunches.summary.isEmpty ? "今日の打刻はまだありません" : currentPunches.summary
+        statusItem.button?.toolTip = "\(state.statusTitle)\n\(detail)"
         // 表示中の打刻ページにも今日の打刻状況を反映する
         webViewController.updatePunches(currentPunches)
     }

@@ -98,14 +98,28 @@ enum WorkState: Equatable {
     case onBreak
     case clockedOut
 
+    /// メニューバーに表示するコンパクトなアイコン（emojiのみ）。
+    /// ノッチ付き・混雑したメニューバーでも隠れにくいよう幅を最小化する。
+    var statusIcon: String {
+        switch self {
+        case .unknown: return "⏱"
+        case .needsLogin: return "⚠️"
+        case .notClockedIn: return "⏰"
+        case .working: return "🏢"
+        case .onBreak: return "☕️"
+        case .clockedOut: return "🏠"
+        }
+    }
+
+    /// ツールチップ・メニュー用のフルテキスト
     var statusTitle: String {
         switch self {
-        case .unknown: return "⏱…"
-        case .needsLogin: return "⚠️要ログイン"
-        case .notClockedIn: return "⏰未出勤"
-        case .working: return "🏢勤務中"
-        case .onBreak: return "☕️休憩中"
-        case .clockedOut: return "🏠退勤済"
+        case .unknown: return "⏱ 確認中…"
+        case .needsLogin: return "⚠️ 要ログイン"
+        case .notClockedIn: return "⏰ 未出勤"
+        case .working: return "🏢 勤務中"
+        case .onBreak: return "☕️ 休憩中"
+        case .clockedOut: return "🏠 退勤済"
         }
     }
 

@@ -52,9 +52,13 @@ struct SettingsView: View {
                 Toggle("平日のみ通知する", isOn: $settings.weekdaysOnly)
                 HStack {
                     Button("通知をテスト") {
-                        Notifier.shared.notify(title: "KintaiBar テスト通知",
-                                               body: "この通知（と音）が出れば設定OKです" + (settings.ntfyEnabled ? "（スマホにも送信中）" : ""))
-                        notifyTestResult = "送信しました。数秒以内に通知が出ます"
+                        notifyTestResult = "確認中…"
+                        Notifier.shared.testLocalWithDiagnosis { result in
+                            notifyTestResult = result
+                        }
+                        if settings.ntfyEnabled {
+                            Notifier.shared.sendNtfy(title: "KintaiBar テスト通知", body: "スマホ通知テスト")
+                        }
                     }
                     Text(notifyTestResult).font(.caption).foregroundColor(.secondary)
                 }
