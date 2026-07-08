@@ -50,6 +50,7 @@ struct SettingsView: View {
                 Stepper("通知をやめるまで: \(settings.windowMinutes)分", value: $settings.windowMinutes, in: 30...720, step: 30)
                 Stepper("打刻状況チェック間隔: \(settings.checkIntervalMinutes)分", value: $settings.checkIntervalMinutes, in: 1...60)
                 Toggle("平日のみ通知する", isOn: $settings.weekdaysOnly)
+                Toggle("メニューバーに勤務時間を表示（例 🏢 8:05）", isOn: $settings.showWorkedTimeInMenuBar)
                 HStack {
                     Button("通知をテスト") {
                         notifyTestResult = "確認中…"

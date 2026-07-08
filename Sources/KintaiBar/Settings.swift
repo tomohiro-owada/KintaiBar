@@ -23,6 +23,8 @@ final class Settings: ObservableObject {
     @Published var weekdaysOnly: Bool { didSet { d.set(weekdaysOnly, forKey: "reminder.weekdaysOnly") } }
     @Published var checkIntervalMinutes: Int { didSet { d.set(checkIntervalMinutes, forKey: "check.intervalMinutes") } }
 
+    @Published var showWorkedTimeInMenuBar: Bool { didSet { d.set(showWorkedTimeInMenuBar, forKey: "menubar.showWorkedTime") } }
+
     @Published var longBreakAlertEnabled: Bool { didSet { d.set(longBreakAlertEnabled, forKey: "longBreak.enabled") } }
     @Published var longBreakThresholdMinutes: Int { didSet { d.set(longBreakThresholdMinutes, forKey: "longBreak.thresholdMinutes") } }
 
@@ -52,6 +54,8 @@ final class Settings: ObservableObject {
         windowMinutes = d.object(forKey: "reminder.windowMinutes") as? Int ?? 180
         weekdaysOnly = d.object(forKey: "reminder.weekdaysOnly") as? Bool ?? true
         checkIntervalMinutes = d.object(forKey: "check.intervalMinutes") as? Int ?? 5
+
+        showWorkedTimeInMenuBar = d.object(forKey: "menubar.showWorkedTime") as? Bool ?? true
 
         longBreakAlertEnabled = d.object(forKey: "longBreak.enabled") as? Bool ?? true
         longBreakThresholdMinutes = d.object(forKey: "longBreak.thresholdMinutes") as? Int ?? 60

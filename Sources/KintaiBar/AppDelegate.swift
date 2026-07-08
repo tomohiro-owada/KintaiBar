@@ -87,8 +87,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             startScrape()
         }
         scheduler.tick(state: currentState, punches: currentPunches)
-        // 勤務時間の表示を毎分更新する（再スクレイプ不要、JS注入のみ）
-        webViewController.updatePunches(currentPunches)
+        // 勤務時間の表示を毎分更新する（再スクレイプ不要、メニューバー文字列とバナーのみ）
+        refreshDisplay()
     }
 
     private func startScrape() {
@@ -116,11 +116,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     private func applyState(_ state: WorkState) {
         currentState = state
-        statusItem.button?.title = state.statusIcon
+        refreshDisplay()
+    }
+
+    /// メニューバーの表示・ツールチップ・ポップオーバー内バナーを現在値で更新する
+    private func refreshDisplay() {
+        statusItem.button?.title = menuBarTitle()
         let detail = currentPunches.summary.isEmpty ? "今日の打刻はまだありません" : currentPunches.summary
-        statusItem.button?.toolTip = "\(state.statusTitle)\n\(detail)"
-        // 表示中の打刻ページにも今日の打刻状況を反映する
+        statusItem.button?.toolTip = "\(currentState.statusTitle)\n\(detail)"
         webViewController.updatePunches(currentPunches)
+    }
+
+    /// メニューバーに出す文字列。設定がONで出勤済みなら「アイコン 勤務時間(H:MM)」を出す。
+    private func menuBarTitle() -> String {
+        let icon = currentState.statusIcon
+        guard Settings.shared.showWorkedTimeInMenuBar,
+              currentPunches.has(.clockIn),
+              let r = currentPunches.workedAndBreakMinutes() else { return icon }
+        switch currentState {
+        case .working, .onBreak, .clockedOut:
+            return "\(icon) \(r.worked / 60):\(String(format: "%02d", r.worked % 60))"
+        default:
+            return icon
+        }
     }
 
     /// ポップオーバーを閉じたら（ログインや打刻の直後の可能性が高いので）すぐ状態を取り直す
